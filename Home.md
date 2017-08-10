@@ -12,11 +12,11 @@ LogExecutor is a simple executor which prints the logs on console when each of t
 
 To enable it, add following to deployment.yaml file in <CARBON_HOME>/conf folder .  Following is added for Application creation workflow. 
 
-`wso2.workflowextensions:`
-  `# Executor for Application creation workflow`
-  `applicationCreation:`
-   `executor: org.wso2.carbon.apimgt.sampleworkflow.LogExecutor`
-
+`wso2.workflowextensions:
+  # Executor for Application creation workflow
+  applicationCreation:
+   executor: org.wso2.carbon.apimgt.sampleworkflow.LogExecutor
+`
 ## Sample 2: Custom executor with additional configurations. 
 Executor: PropertyExecutor
 
