@@ -1,11 +1,11 @@
-Workflow Samples
+# Workflow Samples
 
-Setup 
+## Setup 
 Clone https://github.com/chamilaadhi/sample-workflows.git and build sampleworkflows project. 
 Add built component to <CARBON_HOME>/lib folder
 Convert httpclient jar and httpcore jar to OSGI bundles and add it to  <CARBON_HOME>/lib folder . (This won’t be needed if product is using httpclient components in the code. Currently this is not used. So manually adding it)
 
-Sample 1: Deploying a custom workflow. 
+## Sample 1: Deploying a custom workflow. 
 Executor: LogExecutor
 
 LogExecutor is a simple executor which prints the logs on console when each of the executor’s method is executed. 
@@ -17,7 +17,7 @@ wso2.workflowextensions:
   applicationCreation:
    executor: org.wso2.carbon.apimgt.sampleworkflow.LogExecutor
 
-Sample 2: Custom executor with additional configurations. 
+## Sample 2: Custom executor with additional configurations. 
 Executor: PropertyExecutor
 
 PropertyExecutor is a sample executor to demonstrate how to pass parameters from the executor’s configurations in deployment.yaml to the executor code.
@@ -35,7 +35,7 @@ wso2.workflowextensions:
       value: kermit
 
 PropertyExecutor will read these properties and prints it on the console. Examine the code https://github.com/chamilaadhi/sample-workflows/blob/master/sampleworkflows/src/main/java/org/wso2/carbon/apimgt/sampleworkflow/PropertyExecutor.java on how it is done. 
-Sample 3: Simple workflow approval/rejection flow. 
+## Sample 3: Simple workflow approval/rejection flow. 
 Executor: BPMNApprovalExecutor
 
 This sample is provided to demonstrate workflow approve/reject flow in a simple manner. This sample covers basic steps that needed to be done to approve/reject a workflow task. Based on this, developer can come up with complex flows (use external BPMN engine, etc)
@@ -126,7 +126,7 @@ externalWorkflowReference value passed to the execute() method is passed to clea
 
 
 
-Sample 4: Workflow with BPMN engine. 
+## Sample 4: Workflow with BPMN engine. 
 Executor: BPMNApprovalExecutor
 
 
@@ -233,7 +233,7 @@ clientId, clientSecret are the credentials generated when creating the oauth app
 Use a valid user credentials in Authorization header to validate the user from Activiti
 
 
-Sample 5: Workflow with HTTP Redirections. 
+## Sample 5: Workflow with HTTP Redirections. 
 Executor: HTTPRedirectExecutor
 
 To enable it, add following to deployment.yaml file in <CARBON_HOME>/conf folder .  Following is added for Application creation workflow. 
@@ -253,7 +253,7 @@ User can pass a custom message to be displayed on the UI and can pass any additi
 
 Try creating application from API store UI to validate this sample
 
-Sample 6: Workflow with billing engine. 
+## Sample 6: Workflow with billing engine. 
 
 Executor: BillingExecutor
 
