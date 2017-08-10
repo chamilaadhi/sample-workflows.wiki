@@ -24,15 +24,15 @@ PropertyExecutor is a sample executor to demonstrate how to pass parameters from
 
 To enable it, add following to deployment.yaml file in <CARBON_HOME>/conf folder .  Following is added for Application creation workflow. 
 
-wso2.workflowextensions:
-  # Executor for Application creation workflow
-  applicationCreation:
-   executor: org.wso2.carbon.apimgt.sampleworkflow.PropertyExecutor
-   property:
-    - name: username
-      value: kermit
-    - name: password
-      value: kermit
+    wso2.workflowextensions:
+      # Executor for Application creation workflow
+      applicationCreation:
+       executor: org.wso2.carbon.apimgt.sampleworkflow.PropertyExecutor
+       property:
+        - name: username
+          value: kermit
+        - name: password
+          value: kermit
 
 PropertyExecutor will read these properties and prints it on the console. Examine the code https://github.com/chamilaadhi/sample-workflows/blob/master/sampleworkflows/src/main/java/org/wso2/carbon/apimgt/sampleworkflow/PropertyExecutor.java on how it is done. 
 ## Sample 3: Simple workflow approval/rejection flow. 
@@ -45,10 +45,10 @@ Enable workflow executor in deployment.yaml
 
 Following is a sample configuration for Application creation workflow.
 
-wso2.workflowextensions:
-  # Executor for Application creation workflow
-  applicationCreation:
-   executor: org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor
+    wso2.workflowextensions:
+      # Executor for Application creation workflow
+      applicationCreation:
+       executor: org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor
 
 Step 2
 
@@ -153,32 +153,27 @@ curl -k -X POST -H "Authorization: Basic YWRtaW46YWRtaW4=" -H "Content-Type: app
 Configure workflow in yaml
 To enable it, add following to deployment.yaml file in <CARBON_HOME>/conf folder .  Following is added for Application creation workflow. 
 
-wso2.workflowextensions:
-  # Executor for Application creation workflow
-  applicationCreation:
-   executor: org.wso2.carbon.apimgt.sampleworkflow.BPMNApprovalExecutor
-   property:
-    - name: processDefinitionKey
-      value: SampleApprovalWorkFlowProcess
-    - name: username
-      value: kermit
-    - name: password
-      value: kermit
-    - name: clientId
-      value: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-    - name: clientSecret
-      value: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-    - name: tokenAPI
-      value: https://localhost:9292/keyserver/oauth2/token
-    - name: callbackUrl
-      value: https://localhost:9292/api/am/store/v1.0/workflows
-    - name: serviceEndpoint
-      value: http://localhost:8080/activiti-rest/service
-
-
-
-
-
+    wso2.workflowextensions:
+      # Executor for Application creation workflow
+      applicationCreation:
+       executor: org.wso2.carbon.apimgt.sampleworkflow.BPMNApprovalExecutor
+       property:
+        - name: processDefinitionKey
+          value: SampleApprovalWorkFlowProcess
+        - name: username
+          value: kermit
+        - name: password
+          value: kermit
+        - name: clientId
+          value: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+        - name: clientSecret
+          value: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+        - name: tokenAPI
+          value: https://localhost:9292/keyserver/oauth2/token
+        - name: callbackUrl
+          value: https://localhost:9292/api/am/store/v1.0/workflows
+        - name: serviceEndpoint
+          value: http://localhost:8080/activiti-rest/service
 
 
 How it works
@@ -238,13 +233,13 @@ Executor: HTTPRedirectExecutor
 
 To enable it, add following to deployment.yaml file in <CARBON_HOME>/conf folder .  Following is added for Application creation workflow. 
 
-wso2.workflowextensions:
-  # Executor for Application creation workflow
-  applicationCreation:
-   executor: org.wso2.carbon.apimgt.sampleworkflow.HTTPRedirectExecutor
-   property:
-    - name: redirectUrl
-      value: http://localhost:7777/testserver
+    wso2.workflowextensions:
+      # Executor for Application creation workflow
+      applicationCreation:
+       executor: org.wso2.carbon.apimgt.sampleworkflow.HTTPRedirectExecutor
+       property:
+        - name: redirectUrl
+          value: http://localhost:7777/testserver
 
 HTTPRedirectExecutor demonstrates the use of HttpWorkflowResponse to do redirections for workflow execute tasks. See https://github.com/chamilaadhi/sample-workflows/blob/master/sampleworkflows/src/main/java/org/wso2/carbon/apimgt/sampleworkflow/HTTPRedirectExecutor.java
 
@@ -263,17 +258,17 @@ Setting up API Manager
 
 To enable it, add following to deployment.yaml file in <CARBON_HOME>/conf folder .  This executor is written for subscription workflow.  
 
-wso2.workflowextensions:
-  # Executor for subscription creation workflow
-  subscriptionCreation:
-   executor: org.wso2.carbon.apimgt.sampleworkflow.BillingExecutor
-   property:
-    - name: billingEngineUrl
-      value: http://localhost:8080/apim-billing-engine-2.0.0/app/main
-    - name: apimStoreUrl
-      value: https://localhost:9292/store/
-    - name: callbackUrl
-      value: https://localhost:9292/api/am/store/v1.0/workflows
+    wso2.workflowextensions:
+      # Executor for subscription creation workflow
+      subscriptionCreation:
+       executor: org.wso2.carbon.apimgt.sampleworkflow.BillingExecutor
+       property:
+        - name: billingEngineUrl
+          value: http://localhost:8080/apim-billing-engine-2.0.0/app/main
+        - name: apimStoreUrl
+          value: https://localhost:9292/store/
+        - name: callbackUrl
+          value: https://localhost:9292/api/am/store/v1.0/workflows
 
 2. Create Database for billing engine. 
 
