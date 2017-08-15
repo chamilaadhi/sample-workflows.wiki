@@ -58,12 +58,12 @@ Following is a sample configuration to enable workflow for Application creation.
 Following will appear on the logs
 
     [2017-04-18 09:55:14,630]  INFO {org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor} - Executing Workflow Executor: SimpleApprovalExecutor#execute()
-    [2017-04-18 09:55:14,631]  INFO {org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor} - ApplicationCreationWorkflow [application=org.wso2.carbon.apimgt.core.models.Application@52481144, toString()=Workflow [workflowReference=ad3597e9-a9bf-441c-89cc-f7be7aafd6a4, workflowType=AM_APPLICATION_CREATION, status=null, createdTime=2017-04-18T09:55:14.630, updatedTime=null, workflowDescription=Application creation workflow for test with tier 50PerMin by admin, externalWorkflowReference=9e929075-7f9e-4a20-b165-3ec4766ecb79, callbackURL=null, createdBy=admin, attributes={}]]
+    [2017-04-18 09:55:14,631]  INFO {org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor} - ApplicationCreationWorkflow [application=org.wso2.carbon.apimgt.core.models.Application@52481144, toString()=Workflow [workflowReference=ad3597e9-a9bf-441c-89cc-f7be7aafd6a4, workflowType=AM_APPLICATION_CREATION, status=null, createdTime=2017-04-18T09:55:14.630, updatedTime=null, workflowDescription=Application creation workflow for test with tier 50PerMin by admin, externalWorkflowReference=6912f2f5-e4ee-43f3-96eb-560d5d349d0c, callbackURL=null, createdBy=admin, attributes={}]]
 
 **execute()** Method gets executed in the **SimpleApprovalExecutor** when an application is created. 
 Note down the **externalWorkflowReference** value. This reference can be used to complete the workflow process (Approve or reject) by calling the workflow rest api (this will be covered in in step 3)
 
-    externalWorkflowReference=9e929075-7f9e-4a20-b165-3ec4766ecb79
+    externalWorkflowReference=6912f2f5-e4ee-43f3-96eb-560d5d349d0c
 
 **Step 3: Approve or reject workflow task by calling the workflow callback REST service**
 
@@ -108,16 +108,16 @@ Also note the console log for following logs. It shows complete() method getting
 
 Once the task is completed, check the Application state. This should be changed to the state sent in the approval request
 
-Cleanup flow
+**Cleanup flow**
 
-Workflow executors support additional method cleanUpPendingTask() to handle pending tasks if the workflow task related resource is removed (ex. Deleting an application before it is approved or rejected).  Developer will have to implement this method based on his flow
+Workflow executors support additional method **cleanUpPendingTask()** to handle pending tasks if the workflow task related resource is removed before it is completed. (ex. Deleting an application before it is approved or rejected).  Developer cam implement this method to handle that scenario
 
-To demonstrate that log in to Store and create an application and then delete it before approving it. Following lines will be printed on the logs
+To demonstrate it, log in to Store and create an application and then delete it before approving it. Following lines will be printed on the logs
 
- [2017-04-18 10:48:39,058]  INFO {org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor} - Executing Workflow Executor: SimpleApprovalExecutor#cleanUpPendingTask()
-[2017-04-18 10:48:39,059]  INFO {org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor} - workflowExtRef : cf99bde1-0502-4260-8216-38bdbb214bb4
+     [2017-04-18 10:48:39,058]  INFO {org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor} - Executing Workflow Executor: SimpleApprovalExecutor#cleanUpPendingTask()
+    [2017-04-18 10:48:39,059]  INFO {org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor} - workflowExtRef : 6912f2f5-e4ee-43f3-96eb-560d5d349d0c
 
-externalWorkflowReference value passed to the execute() method is passed to cleanUpPendingTask() method as well.  Developer can use this reference to delete any external pending tasks . See BPMNApprovalExecutor sample on cleaning up pending tasks which are registered in an BPMN engine. 
+**externalWorkflowReference** value passed to the execute() method is passed to **cleanUpPendingTask()** method as well.  Developer can use this reference to delete any external pending tasks . See **BPMNApprovalExecutor** sample on cleaning up pending tasks which are registered in an BPMN engine. 
 
 
 
