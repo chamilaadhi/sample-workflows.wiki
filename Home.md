@@ -76,44 +76,37 @@ All the rest APIs exposed from api manager is protected from oauth2 tokens. To a
 
 Create OAuth application
 
-    curl -k -X POST -H "Authorization: Basic YWRtaW46YWRtaW4=" -H "Content-Type: application/json" -d '{"clientName":"WOFKRLOWAPP" ,"redirect_uris":"http://wso2.com/","grant_types":"client_credentials"}' "https://localhost:9443/identity/connect/register"
-
-
-Note: Above application has client credential grant type. when creating the Oauth app, use a user who only can generate tokens with scope ‘apim:workflow_approve’ as a security precaution. 
+    curl -k -X POST -H "Authorization: Basic YWRtaW46YWRtaW4=" -H "Content-Type: application/json" -d '{"clientName":"WOFKRLOWAPP" ,"redirect_uris":"http://wso2.com/","grant_types":"password"}' "https://localhost:9443/identity/connect/register"
 
 Sample Response: 
-
-    {"grant_types":["client_credentials"],"client_secret_expires_at":"0","redirect_uris":["http://wso2.com/"],"client_secret":"sbEU1tZnv_asl18iDY8YuUhomuoa","client_name":"admin_756d3ce7-5870-405c-ac56-94356025971e","client_id":"vHX5ZoHsx6Os28dc5JEsLF6XDyga"}
+    {"grant_types":["password"],"client_secret_expires_at":"0","redirect_uris":["http:\/\/wso2.com\/"],"client_secret":"XbBfu0IrHC2U7s0rh8g5exgmI4Ua","client_name":"admin_767ca4b2-b211-4431-beac-4ae3998c7ff3","client_id":"JsK5Mqu6ekgN0VfX4ciYooq3pfwa"}
 
 **Step 2:Create Oauth2 token with scope apim:workflow_approve**
 
-/workflow API is protected with scope **apim:workflow_approve** 
+**/workflow** API is protected with scope **apim:workflow_approve** . Generate a token with that scope.
 
-Change
-curl -k -X POST -H "Authorization: Bearer YjA2ZTllZDctMzAzMS00NTVhLWIxYTMtOGZmOWMzZGY0Y2Q2Ojc5YzMzYWIwLTlmNzgtNDg2OC1iMWUxLTdiZWYxMzE2OTYwMg==" -H "Content-Type: application/x-www-form-urlencoded"  -d 'grant_type=password&username=Smith&password=Smith&validity_period=3600&scope=apim:workflow_approve' "https://localhost:9292/keyserver/oauth2/token"
+    curl -k -X POST -H "Authorization: Bearer SnNLNU1xdTZla2dOMFZmWDRjaVlvb3EzcGZ3YTpYYkJmdTBJckhDMlU3czByaDhnNWV4Z21JNFVh" -H "Content-Type: application/x-www-form-urlencoded"  -d 'grant_type=password&username=admin&password=admin&validity_period=3600&scope=apim:workflow_approve' "https://localhost:9443/oauth2/token"
 
-Invoke callback rest api 
+Following would be a sample response. Note the scope in the response. 
 
+    {"access_token":"d71a5820-7560-3194-8f59-e5b212fc6033","refresh_token":"105084f9-6626-35e2-8618-0e12146e5882","scope":"apim:workflow_approve","token_type":"Bearer","expires_in":3600}
 
+**Step 3: Invoke callback rest API to complete the workflow**
 
-For Publisher related workflow
+Following Admin rest API can be used to complete the workflow task
+    https://localhost:9292/api/am/admin/v1.0/workflows
 
-https://localhost:9292/api/am/publisher/v1.0/workflows/update-workflow-status
-For Store related workflow
-https://localhost:9292/api/am/store/v1.0/workflows/update-workflow-status
+Following is a sample curl request to approve workflow task for application creation. **externalWorkflowReference** taken from the step 1 is used as **workflowReferenceId** parameter. Set the ‘**status**’ to **APPROVED** or **REJECTED** in the payload body
 
-
-Following is a sample curl request to approve workflow task for application creation. externalWorkflowReference taken from the step 1 is used as workflowReferenceId parameter. Set the ‘status’ to APPROVED or REJECTED in the payload body
-
-curl -X PUT \  'https://localhost:9292/api/am/store/v1.0/workflows/9e929075-7f9e-4a20-b165-3ec4766ecb79' \
-  -H 'authorization: Bearer 148a59c6-81c6-496d-82a3-7e58880ceb30' \
+    curl -X PUT \  'https://localhost:9292/api/am/admin/v1.0/workflows/6912f2f5-e4ee-43f3-96eb-560d5d349d0c' \
+  -H 'authorization: Bearer d71a5820-7560-3194-8f59-e5b212fc6033' \
   -H 'content-type: application/json' \
   -d '{"status" : "APPROVED","attributes" : {}}'
 
 Also note the console log for following logs. It shows complete() method getting executed 
-[2017-04-18 10:32:57,356]  INFO {org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor} - Executing Workflow Executor: SimpleApprovalExecutor#complete()
+    [2017-04-18 10:32:57,356]  INFO {org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor} - Executing Workflow Executor: SimpleApprovalExecutor#complete()
 
-Once the task is completed, check the Application state. 
+Once the task is completed, check the Application state. This should be changed to the state sent in the approval request
 
 Cleanup flow
 
