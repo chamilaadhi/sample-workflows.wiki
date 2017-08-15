@@ -74,11 +74,12 @@ A rest api (/workflows) is provided to complete the pending workflow tasks. Foll
 
 All the rest APIs exposed from api manager is protected from oauth2 tokens. To access it, first create an Oauth application which can be used generate oauth2 tokens to access this API
 
-Create OAuth application
+Create an OAuth application
 
     curl -k -X POST -H "Authorization: Basic YWRtaW46YWRtaW4=" -H "Content-Type: application/json" -d '{"clientName":"WOFKRLOWAPP" ,"redirect_uris":"http://wso2.com/","grant_types":"password"}' "https://localhost:9443/identity/connect/register"
 
 Sample Response: 
+
     {"grant_types":["password"],"client_secret_expires_at":"0","redirect_uris":["http:\/\/wso2.com\/"],"client_secret":"XbBfu0IrHC2U7s0rh8g5exgmI4Ua","client_name":"admin_767ca4b2-b211-4431-beac-4ae3998c7ff3","client_id":"JsK5Mqu6ekgN0VfX4ciYooq3pfwa"}
 
 **Step 2:Create Oauth2 token with scope apim:workflow_approve**
