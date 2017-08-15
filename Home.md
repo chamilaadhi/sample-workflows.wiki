@@ -5,7 +5,7 @@
 Clone https://github.com/chamilaadhi/sample-workflows.git and build **sampleworkflows** project. Add built component to <CARBON_HOME>/lib folder 
 
 ## Sample 1: Deploying a custom workflow. 
-### Executor: LogExecutor
+##### Executor: LogExecutor
 
 LogExecutor is a simple executor which prints the logs on console when each of the executor’s method is executed. 
 
