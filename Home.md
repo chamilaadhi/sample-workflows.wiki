@@ -104,7 +104,8 @@ Following is a sample curl request to approve workflow task for application crea
       -H 'content-type: application/json' \
       -d '{"status" : "APPROVED","attributes" : {}}'
 
-Also note the console log for following logs. It shows complete() method getting executed 
+Also note the console log for following logs. It shows complete() method getting executed
+ 
     [2017-04-18 10:32:57,356]  INFO {org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor} - Executing Workflow Executor: SimpleApprovalExecutor#complete()
 
 Once the task is completed, check the Application state. This should be changed to the state sent in the approval request
