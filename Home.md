@@ -100,9 +100,9 @@ Following Admin rest API can be used to complete the workflow task
 Following is a sample curl request to approve workflow task for application creation. **externalWorkflowReference** taken from the step 1 is used as **workflowReferenceId** parameter. Set the ‘**status**’ to **APPROVED** or **REJECTED** in the payload body
 
     curl -X PUT \  'https://localhost:9292/api/am/admin/v1.0/workflows/6912f2f5-e4ee-43f3-96eb-560d5d349d0c' \
-  -H 'authorization: Bearer d71a5820-7560-3194-8f59-e5b212fc6033' \
-  -H 'content-type: application/json' \
-  -d '{"status" : "APPROVED","attributes" : {}}'
+      -H 'authorization: Bearer d71a5820-7560-3194-8f59-e5b212fc6033' \
+      -H 'content-type: application/json' \
+      -d '{"status" : "APPROVED","attributes" : {}}'
 
 Also note the console log for following logs. It shows complete() method getting executed 
     [2017-04-18 10:32:57,356]  INFO {org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor} - Executing Workflow Executor: SimpleApprovalExecutor#complete()
