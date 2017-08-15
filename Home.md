@@ -5,7 +5,7 @@
 Clone https://github.com/chamilaadhi/sample-workflows.git and build **sampleworkflows** project. Add built component to <CARBON_HOME>/lib folder 
 
 ## Sample 1: Deploying a custom workflow. 
-Executor: LogExecutor
+### Executor: LogExecutor
 
 LogExecutor is a simple executor which prints the logs on console when each of the executor’s method is executed. 
 
@@ -17,7 +17,7 @@ To enable it, add following to deployment.yaml file in <CARBON_HOME>/conf folder
        executor: org.wso2.carbon.apimgt.sampleworkflow.LogExecutor
 
 ## Sample 2: Custom executor with additional configurations. 
-Executor: PropertyExecutor
+### Executor: PropertyExecutor
 
 PropertyExecutor is a sample executor to demonstrate how to pass parameters from the executor’s configurations in deployment.yaml to the executor code.
 
