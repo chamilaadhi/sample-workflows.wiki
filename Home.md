@@ -2,7 +2,7 @@
 
 ## Setup 
 
-Clone https://github.com/chamilaadhi/sample-workflows.git and build sampleworkflows project. Add built component to <CARBON_HOME>/lib folder 
+Clone https://github.com/chamilaadhi/sample-workflows.git and build **sampleworkflows** project. Add built component to <CARBON_HOME>/lib folder 
 
 ## Sample 1: Deploying a custom workflow. 
 Executor: LogExecutor
