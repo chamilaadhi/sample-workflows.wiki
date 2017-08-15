@@ -19,7 +19,7 @@ To enable it, add following to deployment.yaml file in <CARBON_HOME>/conf folder
 ## Sample 2: Custom executor with additional configurations. 
 **Executor: PropertyExecutor**
 
-PropertyExecutor is a sample executor to demonstrate how to pass parameters from the executor’s configurations in deployment.yaml to the executor code.
+PropertyExecutor is a sample executor to demonstrate how to pass parameters to the executor code from the executor’s configurations in deployment.yaml 
 
 To enable it, add following to deployment.yaml file in <CARBON_HOME>/conf folder .  Following is added for Application creation workflow. 
 
@@ -33,45 +33,39 @@ To enable it, add following to deployment.yaml file in <CARBON_HOME>/conf folder
         - name: password
           value: kermit
 
-PropertyExecutor will read these properties and prints it on the console. Examine the code https://github.com/chamilaadhi/sample-workflows/blob/master/sampleworkflows/src/main/java/org/wso2/carbon/apimgt/sampleworkflow/PropertyExecutor.java on how it is done. 
+**PropertyExecutor** sample reads these properties and prints it on the console. 
+
+ Refer https://github.com/chamilaadhi/sample-workflows/blob/master/sampleworkflows/src/main/java/org/wso2/carbon/apimgt/sampleworkflow/PropertyExecutor.java on how it is done. 
+
 ## Sample 3: Simple workflow approval/rejection flow. 
 **Executor: SimpleApprovalExecutor**
 
 This sample is provided to demonstrate workflow approve/reject flow in a simple manner. This sample covers basic steps that needed to be done to approve/reject a workflow task. Based on this, developer can come up with complex flows (use external BPMN engine, etc)
 
-Step 1
-Enable workflow executor in deployment.yaml
+1. Step 1: Enable workflow executor in deployment.yaml
 
-Following is a sample configuration for Application creation workflow.
+Following is a sample configuration to enable workflow for Application creation.
 
     wso2.workflowextensions:
       # Executor for Application creation workflow
       applicationCreation:
        executor: org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor
 
-Step 2
+2. Step 2: Log in to API Store and create and application
 
-Log in to API Store and create and application
-
-SimpleApprovalExecutor prints the workflow related information on the console and set the workflow task to pending state (in this case put the Application to ON_HOLD) state.
+**SimpleApprovalExecutor** prints the workflow related information on the console and sets the workflow task to pending state (in this case put the Application to ON_HOLD) state.
 
 Following will appear on the logs
 
-[2017-04-18 09:55:14,630]  INFO {org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor} - Executing Workflow Executor: SimpleApprovalExecutor#execute()
-[2017-04-18 09:55:14,631]  INFO {org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor} - ApplicationCreationWorkflow [application=org.wso2.carbon.apimgt.core.models.Application@52481144, toString()=Workflow [workflowReference=ad3597e9-a9bf-441c-89cc-f7be7aafd6a4, workflowType=AM_APPLICATION_CREATION, status=null, createdTime=2017-04-18T09:55:14.630, updatedTime=null, workflowDescription=Application creation workflow for test with tier 50PerMin by admin, externalWorkflowReference=9e929075-7f9e-4a20-b165-3ec4766ecb79, callbackURL=null, createdBy=admin, attributes={}]]
+    [2017-04-18 09:55:14,630]  INFO {org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor} - Executing Workflow Executor: SimpleApprovalExecutor#execute()
+    [2017-04-18 09:55:14,631]  INFO {org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor} - ApplicationCreationWorkflow [application=org.wso2.carbon.apimgt.core.models.Application@52481144, toString()=Workflow [workflowReference=ad3597e9-a9bf-441c-89cc-f7be7aafd6a4, workflowType=AM_APPLICATION_CREATION, status=null, createdTime=2017-04-18T09:55:14.630, updatedTime=null, workflowDescription=Application creation workflow for test with tier 50PerMin by admin, externalWorkflowReference=9e929075-7f9e-4a20-b165-3ec4766ecb79, callbackURL=null, createdBy=admin, attributes={}]]
 
+**execute()** Method gets executed in the **SimpleApprovalExecutor** when an application is created. 
+Note down the **externalWorkflowReference** value. This reference can be used to complete the workflow process (Approve or reject) by calling the workflow rest api (this will be covered in in step 3)
 
+    externalWorkflowReference=9e929075-7f9e-4a20-b165-3ec4766ecb79
 
-execute() Method gets executed in the SimpleApprovalExecutor when an application is created. 
-Note down the externalWorkflowReference value. This reference is used to complete the workflow process (Approve or reject)
-
-externalWorkflowReference=9e929075-7f9e-4a20-b165-3ec4766ecb79
-
-
-
-Step 3
-
-Approve or reject workflow task by calling the workflow callback REST service
+3. Step 3: Approve or reject workflow task by calling the workflow callback REST service
 
 Create an Oauth application to generate Oauth2 token to access the Rest API
 
