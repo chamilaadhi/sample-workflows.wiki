@@ -35,14 +35,14 @@ To enable it, add following to deployment.yaml file in <CARBON_HOME>/conf folder
 
 **PropertyExecutor** sample reads these properties and prints it on the console. 
 
- Refer https://github.com/chamilaadhi/sample-workflows/blob/master/sampleworkflows/src/main/java/org/wso2/carbon/apimgt/sampleworkflow/PropertyExecutor.java on how it is done. 
+ Refer [[PropertyExecutor.java|https://github.com/chamilaadhi/sample-workflows/blob/master/sampleworkflows/src/main/java/org/wso2/carbon/apimgt/sampleworkflow/PropertyExecutor.java]] on how it is done. 
 
 ## Sample 3: Simple workflow approval/rejection flow. 
 **Executor: SimpleApprovalExecutor**
 
 This sample is provided to demonstrate workflow approve/reject flow in a simple manner. This sample covers basic steps that needed to be done to approve/reject a workflow task. Based on this, developer can come up with complex flows (use external BPMN engine, etc)
 
-1. Step 1: Enable workflow executor in deployment.yaml
+**Step 1: Enable workflow executor in deployment.yaml**
 
 Following is a sample configuration to enable workflow for Application creation.
 
@@ -51,7 +51,7 @@ Following is a sample configuration to enable workflow for Application creation.
       applicationCreation:
        executor: org.wso2.carbon.apimgt.sampleworkflow.SimpleApprovalExecutor
 
-2. Step 2: Log in to API Store and create and application
+**Step 2: Log in to API Store and create and application**
 
 **SimpleApprovalExecutor** prints the workflow related information on the console and sets the workflow task to pending state (in this case put the Application to ON_HOLD) state.
 
@@ -65,20 +65,30 @@ Note down the **externalWorkflowReference** value. This reference can be used to
 
     externalWorkflowReference=9e929075-7f9e-4a20-b165-3ec4766ecb79
 
-3. Step 3: Approve or reject workflow task by calling the workflow callback REST service
+**Step 3: Approve or reject workflow task by calling the workflow callback REST service**
 
-Create an Oauth application to generate Oauth2 token to access the Rest API
-
-Change
-curl -k -X POST -H "Authorization: Basic YWRtaW46YWRtaW4=" -H "Content-Type: application/json" -d '{"clientName":"WOFKRLOWAPP"}' "https://localhost:9292/keyserver/identity/connect/register"
+A rest api (/workflows) is provided to complete the pending workflow tasks. Following  are the steps on how to use it to complete a pending workflow
 
 
-Note: when creating the Oauth app, use a user who only can generate tokens with scope ‘apim:workflow_approve’ as a security precaution. 
+**Step 1: Create an Oauth application to generate Oauth2 token to access the Rest API**
 
-Sample Response: {"client_name":"","client_id":"b06e9ed7-3031-455a-b1a3-8ff9c3df4cd6","client_secret":"79c33ab0-9f78-4868-b1e1-7bef13169602","app_owner":"admin"}
+All the rest APIs exposed from api manager is protected from oauth2 tokens. To access it, first create an Oauth application which can be used generate oauth2 tokens to access this API
+
+Create OAuth application
+
+    curl -k -X POST -H "Authorization: Basic YWRtaW46YWRtaW4=" -H "Content-Type: application/json" -d '{"clientName":"WOFKRLOWAPP" ,"redirect_uris":"http://wso2.com/","grant_types":"client_credentials"}' "https://localhost:9443/identity/connect/register"
 
 
-Create Oauth2 token with scope apim:workflow_approve
+Note: Above application has client credential grant type. when creating the Oauth app, use a user who only can generate tokens with scope ‘apim:workflow_approve’ as a security precaution. 
+
+Sample Response: 
+
+    {"grant_types":["client_credentials"],"client_secret_expires_at":"0","redirect_uris":["http://wso2.com/"],"client_secret":"sbEU1tZnv_asl18iDY8YuUhomuoa","client_name":"admin_756d3ce7-5870-405c-ac56-94356025971e","client_id":"vHX5ZoHsx6Os28dc5JEsLF6XDyga"}
+
+**Step 2:Create Oauth2 token with scope apim:workflow_approve**
+
+/workflow API is protected with scope **apim:workflow_approve** 
+
 Change
 curl -k -X POST -H "Authorization: Bearer YjA2ZTllZDctMzAzMS00NTVhLWIxYTMtOGZmOWMzZGY0Y2Q2Ojc5YzMzYWIwLTlmNzgtNDg2OC1iMWUxLTdiZWYxMzE2OTYwMg==" -H "Content-Type: application/x-www-form-urlencoded"  -d 'grant_type=password&username=Smith&password=Smith&validity_period=3600&scope=apim:workflow_approve' "https://localhost:9292/keyserver/oauth2/token"
 
