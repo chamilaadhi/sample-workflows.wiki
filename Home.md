@@ -144,8 +144,7 @@ Generate oauth app
 
 Note: when creating the Oauth app, use a user who only can generate tokens with scope ‘apim:workflow_approve’ as a security precaution. 
 
-Change
-curl -k -X POST -H "Authorization: Basic YWRtaW46YWRtaW4=" -H "Content-Type: application/json" -d '{"clientName":"WOFKRLOWAPP"}' "https://localhost:9292/keyserver/identity/connect/register"
+    curl -k -X POST -H "Authorization: Basic YWRtaW46YWRtaW4=" -H "Content-Type: application/json" -d '{"clientName":"WOFKRLOWAPP" ,"redirect_uris":"www.google.lk","grant_types":"password"}' "https://localhost:9443/identity/connect/register"
 
 
 
