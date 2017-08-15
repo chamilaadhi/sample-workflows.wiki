@@ -1,9 +1,8 @@
 # Workflow Samples (Documentation is a work in progress )
 
 ## Setup 
-Clone https://github.com/chamilaadhi/sample-workflows.git and build sampleworkflows project. 
-Add built component to <CARBON_HOME>/lib folder
-Convert httpclient jar and httpcore jar to OSGI bundles and add it to  <CARBON_HOME>/lib folder . (This won’t be needed if product is using httpclient components in the code. Currently this is not used. So manually adding it)
+
+Clone https://github.com/chamilaadhi/sample-workflows.git and build sampleworkflows project. Add built component to <CARBON_HOME>/lib folder 
 
 ## Sample 1: Deploying a custom workflow. 
 Executor: LogExecutor
