@@ -146,13 +146,13 @@ Activiti v5.x is used to test this.
 5. Clone https://github.com/chamilaadhi/sample-workflows/ project and build activiti-components component and put it to activiti-explorer/WEB-INF/lib and activiti-rest/WEB-INF/lib folders
 6. Add following dependencies to activiti-explorer/WEB-INF/lib and activiti-rest/WEB-INF/lib folders . These dependencies are used in the activiti-components project
    
-   accessors-smart-1.1.jar
-   commons-codec-1.9.jar
-   commons-logging-1.2.jar
-   httpclient-4.5.3.jar
-   httpcore-4.4.6.jar
-   json-smart-2.2.1.jar
-   json-path-2.2.0.jar
+    accessors-smart-1.1.jar
+    commons-codec-1.9.jar
+    commons-logging-1.2.jar
+    httpclient-4.5.3.jar
+    httpcore-4.4.6.jar
+    json-smart-2.2.1.jar
+    json-path-2.2.0.jar
 
 7. To enable debug logs (if needed) , add log4j.logger.org.wso2.carbon.apimgt.bpmn.util.RestUtil=DEBUG to tomcat log4j.properties file in WEB-INF/classes/ location in both activiti-explorer and activiti-rest web apps
 8. Start the tomcat server and go to http://localhost:8080/activiti-explorer/ and log in using kermit/kermit
