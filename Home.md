@@ -70,7 +70,7 @@ Note down the **externalWorkflowReference** value. This reference can be used to
 A rest api (/workflows) is provided to complete the pending workflow tasks. Following  are the steps on how to use it to complete a pending workflow
 
 
-**Step 1: Create an Oauth application to generate Oauth2 token to access the Rest API**
+**a. Create an Oauth application to generate Oauth2 token to access the Rest API**
 
 All the rest APIs exposed from api manager is protected from oauth2 tokens. To access it, first create an Oauth application which can be used generate oauth2 tokens to access this API
 
@@ -82,7 +82,7 @@ Sample Response:
 
     {"grant_types":["password"],"client_secret_expires_at":"0","redirect_uris":["http:\/\/wso2.com\/"],"client_secret":"XbBfu0IrHC2U7s0rh8g5exgmI4Ua","client_name":"admin_767ca4b2-b211-4431-beac-4ae3998c7ff3","client_id":"JsK5Mqu6ekgN0VfX4ciYooq3pfwa"}
 
-**Step 2:Create Oauth2 token with scope apim:workflow_approve**
+**b. Create Oauth2 token with scope apim:workflow_approve**
 
 **/workflow** API is protected with scope **apim:workflow_approve** . Generate a token with that scope.
 
@@ -92,7 +92,7 @@ Following would be a sample response. Note the scope in the response.
 
     {"access_token":"d71a5820-7560-3194-8f59-e5b212fc6033","refresh_token":"105084f9-6626-35e2-8618-0e12146e5882","scope":"apim:workflow_approve","token_type":"Bearer","expires_in":3600}
 
-**Step 3: Invoke callback rest API to complete the workflow**
+**c. Invoke callback rest API to complete the workflow**
 
 Following Admin rest API can be used to complete the workflow task
     https://localhost:9292/api/am/admin/v1.0/workflows
