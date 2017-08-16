@@ -257,7 +257,9 @@ Workflow executor does following request from the **execute()** method to the Ac
 
 
 Note: 
-‘businessKey’ is the set to the external workflow referencId. By setting the businessKey, user can query any existing process instances. This can be used to delete pending tasks. 
+* ‘businessKey’ is the set to the external workflow referencId. By setting the businessKey, user can query any existing process instances. This can be used to delete pending tasks. 
+* clientId, clientSecret are the credentials generated when creating the oauth application. 
+* Use a valid user credentials in Authorization header to validate the user from Activiti
 
 
 
