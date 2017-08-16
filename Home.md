@@ -125,59 +125,64 @@ To demonstrate it, log in to Store and create an application and then delete it 
 
 
 ## Sample 4: Workflow with BPMN engine. 
-Executor: BPMNApprovalExecutor
+**Executor: BPMNApprovalExecutor**
 
+This sample executor uses BPMN engine to handle the approval process. 
 
 **Setup Activiti as BPMN server**
 
 Activiti v5.x is used to test this.
 
 1. Download v 5.x from https://www.activiti.org/download-links 
-2. Extract the zip and get the activiti-explorer.war and activiti-rest.war from war folder and deploy them in application server (say tomcat)
-3. Share database with activiti-rest and activiti-explorer applications. For that open activiti-explorer/WEB-INF/classes/db.properties and activiti-rest/WEB-INF/classes/db.properties and configure the database for both applications. for example, to share mysql db, first create a database 'activiti_db' and add following to each config files
+2. Extract the zip and get the **activiti-explorer.war** and **activiti-rest.war** from war folder and deploy them in application server (say tomcat)
+
+3. Share database with activiti-rest and activiti-explorer applications. For that open **activiti-explorer/WEB-INF/classes/db.properties** and **activiti-rest/WEB-INF/classes/db.properties** and configure the database for both applications. for example, to share mysql db, first create a database 'activiti_db' and add following to each config files
+ 
+    `db=mysql`
+
+    `jdbc.driver=com.mysql.jdbc.Driver`
+
+    `jdbc.url=jdbc:mysql://localhost:3306/activiti_db?autoReconnect=true`
+
+    `jdbc.username=xxxx`
+
+    `jdbc.password=xxxx`
 
 
-    wso2.workflowextensions:
-      # Executor for Application creation workflow
-      applicationCreation:
-       executor: org.wso2.carbon.apimgt.sampleworkflow.PropertyExecutor
-       property:
-        - name: username
-          value: kermit
-        - name: password
-          value: kermit
 4. Add mysql database driver to the tomcat lib folder 
-5. Clone https://github.com/chamilaadhi/sample-workflows/ project and build activiti-components component and put it to activiti-explorer/WEB-INF/lib and activiti-rest/WEB-INF/lib folders
-6. Add following dependencies to activiti-explorer/WEB-INF/lib and activiti-rest/WEB-INF/lib folders . These dependencies are used in the activiti-components project
+5. Clone https://github.com/chamilaadhi/sample-workflows/ project and build **activiti-components** component and put it to activiti-explorer/WEB-INF/lib and activiti-rest/WEB-INF/lib folders
+6. Add following dependencies to **activiti-explorer/WEB-INF/lib** and **activiti-rest/WEB-INF/lib** folders . These dependencies are used in the activiti-components project
    
-    accessors-smart-1.1.jar
-    commons-codec-1.9.jar
-    commons-logging-1.2.jar
-    httpclient-4.5.3.jar
-    httpcore-4.4.6.jar
-    json-smart-2.2.1.jar
-    json-path-2.2.0.jar
+    `accessors-smart-1.1.jar`
+
+    `commons-codec-1.9.jar`
+
+    `commons-logging-1.2.jar`
+
+    `httpclient-4.5.3.jar`
+
+    `httpcore-4.4.6.jar`
+
+    `json-smart-2.2.1.jar`
+
+    `json-path-2.2.0.jar`
+
 
 7. To enable debug logs (if needed) , add log4j.logger.org.wso2.carbon.apimgt.bpmn.util.RestUtil=DEBUG to tomcat log4j.properties file in WEB-INF/classes/ location in both activiti-explorer and activiti-rest web apps
 8. Start the tomcat server and go to http://localhost:8080/activiti-explorer/ and log in using kermit/kermit
-9. Upload the SampleApprovalWorkFlowProcess.bpmn in sample-workflows/activiti-components/src/main/resources/ location to the Activiti. For that log in to Activiti explorer go to  'Manage' page and select Deployments -> Upload New to upload the .bpmn file
+9. Upload the **SampleApprovalWorkFlowProcess.bpmn** in **sample-workflows/activiti-components/src/main/resources/** location to the Activiti. For that log in to Activiti explorer go to  'Manage' page and select **Deployments -> Upload New** to upload the .bpmn file
 
+**Configure API Manager**
 
-
-
-Setup APIM
-Add component 
-Generate oauth app
+1. Generate OAuth application to generate token to access the /workflow. 
+ 
+    curl -k -X POST -H "Authorization: Basic YWRtaW46YWRtaW4=" -H "Content-Type: application/json" -d '{"clientName":"WOFKRLOWAPP" ,"redirect_uris":"http://wso2.com/","grant_types":"client_credentials"}' "https://localhost:9443/identity/connect/register"
 
 Note: when creating the Oauth app, use a user who only can generate tokens with scope ‘apim:workflow_approve’ as a security precaution. 
 
-    curl -k -X POST -H "Authorization: Basic YWRtaW46YWRtaW4=" -H "Content-Type: application/json" -d '{"clientName":"WOFKRLOWAPP" ,"redirect_uris":"www.google.lk","grant_types":"client_credentials"}' "https://localhost:9443/identity/connect/register"
+2. Configure deployment.yaml 
 
-
-
-
-Configure workflow in yaml
-To enable it, add following to deployment.yaml file in <CARBON_HOME>/conf folder .  Following is added for Application creation workflow. 
+To enable it, add following to deployment.yaml file in <CARBON_HOME>/conf folder .  Following is added for Application creation workflow. Replace the **clientId** and **clientSecret** with the values from the step 1
 
     wso2.workflowextensions:
       # Executor for Application creation workflow
@@ -191,67 +196,69 @@ To enable it, add following to deployment.yaml file in <CARBON_HOME>/conf folder
         - name: password
           value: kermit
         - name: clientId
-          value: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+          value: IJwp9nLZ8ujYHFxUMcZbjuqNf_sa
         - name: clientSecret
-          value: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+          value: BBAPnfZzgpUM0cUVWsle7Fk83O8a
         - name: tokenAPI
-          value: https://localhost:9292/keyserver/oauth2/token
+          value: https://localhost:9443/oauth2/token
         - name: callbackUrl
-          value: https://localhost:9292/api/am/store/v1.0/workflows
+          value: https://localhost:9292/api/am/admin/v1.0/workflows
         - name: serviceEndpoint
           value: http://localhost:8080/activiti-rest/service
 
+**Test The flow**
 
-How it works
+First create and application. This will send an request to the BPMN server. Log in to **activiti-explorer** and navigate to **Tasks** section. Under the **Involved** Tab you would see the task. First assing it (select **Reassign** button and press **Select Myself** ). Once the task is assinged, A drop down menu will be visible to approve or reject the task. select one action and complete the task
 
-Workflow executor does following request from the execute() method to the Activiti
+**How it works**
 
-POST  http://localhost:8080/activiti-rest/service/runtime/process-instances
-Content-Type:application/json
-Authorization:Basic a2VybWl0Omtlcm1pdA==
+Workflow executor does following request from the **execute()** method to the Activiti
 
-Payload : 
-
-{
-   "processDefinitionKey":"SampleApprovalWorkFlowProcess",
-   "businessKey":"5aab0371-5818-45bb-bdc9-74a102b53904",
-   "variables":[
-         {
-         "name":"clientId",
-         "value":"96463c56-e3ca-485d-ad46-d0ce0a6a3423"
-      },
-      {
-         "name":"clientSecret",
-         "value":"c4d37927-f613-42ee-8e27-a9cf4c0057e3"
-      },
-      {
-         "name":"scope",
-         "value":"apim:workflow_approve"
-      },
-      {
-         "name":"tokenAPI",
-         "value":"https://localhost:9292/keyserver/oauth2/token"
-      },
-      {
-         "name":"callbackUrl",
-         "value":"https://localhost:9292/api/am/store/v1.0/workflows"
-      },
-      {
-         "name":"wfReference",
-         "value":"5aab0371-5818-45bb-bdc9-74a102b53904"
-      },
-      {
-         "name":"description",
-         "value":"workflow description goes here"
-      }
-   ]
-}
+    POST  http://localhost:8080/activiti-rest/service/runtime/process-instances
+    Content-Type:application/json
+    Authorization:Basic a2VybWl0Omtlcm1pdA==
+    
+    Payload : 
+    
+    {
+       "processDefinitionKey":"SampleApprovalWorkFlowProcess",
+       "businessKey":"5aab0371-5818-45bb-bdc9-74a102b53904",
+       "variables":[
+          {
+             "name":"clientId",
+             "value":"96463c56-e3ca-485d-ad46-d0ce0a6a3423"
+          },
+          {
+             "name":"clientSecret",
+             "value":"c4d37927-f613-42ee-8e27-a9cf4c0057e3"
+          },
+          {
+             "name":"scope",
+             "value":"apim:workflow_approve"
+          },
+          {
+             "name":"tokenAPI",
+             "value":"https://localhost:9292/keyserver/oauth2/token"
+          },
+          {
+             "name":"callbackUrl",
+             "value":"https://localhost:9292/api/am/store/v1.0/workflows"
+          },
+          {
+             "name":"wfReference",
+             "value":"5aab0371-5818-45bb-bdc9-74a102b53904"
+          },
+          {
+             "name":"description",
+             "value":"workflow description goes here"
+          }
+       ]
+    }
 
 
 Note: 
 ‘businessKey’ is the set to the external workflow referencId. By setting the businessKey, user can query any existing process instances. This can be used to delete pending tasks. 
-clientId, clientSecret are the credentials generated when creating the oauth application. 
-Use a valid user credentials in Authorization header to validate the user from Activiti
+
 
 
 ## Sample 5: Workflow with HTTP Redirections. 
