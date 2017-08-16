@@ -136,8 +136,16 @@ Activiti v5.x is used to test this.
 2. Extract the zip and get the activiti-explorer.war and activiti-rest.war from war folder and deploy them in application server (say tomcat)
 3. Share database with activiti-rest and activiti-explorer applications. For that open activiti-explorer/WEB-INF/classes/db.properties and activiti-rest/WEB-INF/classes/db.properties and configure the database for both applications. for example, to share mysql db, first create a database 'activiti_db' and add following to each config files
 
-    db=mysql
 
+    wso2.workflowextensions:
+      # Executor for Application creation workflow
+      applicationCreation:
+       executor: org.wso2.carbon.apimgt.sampleworkflow.PropertyExecutor
+       property:
+        - name: username
+          value: kermit
+        - name: password
+          value: kermit
 4. Add mysql database driver to the tomcat lib folder 
 5. Clone https://github.com/chamilaadhi/sample-workflows/ project and build activiti-components component and put it to activiti-explorer/WEB-INF/lib and activiti-rest/WEB-INF/lib folders
 6. Add following dependencies to activiti-explorer/WEB-INF/lib and activiti-rest/WEB-INF/lib folders . These dependencies are used in the activiti-components project
