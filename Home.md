@@ -128,14 +128,39 @@ To demonstrate it, log in to Store and create an application and then delete it 
 Executor: BPMNApprovalExecutor
 
 
-Setup activiti 
-Add libs
-Add rest util component
-Rest task does not enforce ssl . 
-To enable debugging log4j.logger.org.wso2.carbon.apimgt.bpmn.util.RestUtil=DEBUG
-Share db
-Update users/candidategroup
-Upload process
+**Setup Activiti as BPMN server**
+
+Activiti v5.x is used to test this.
+
+1. Download v 5.x from https://www.activiti.org/download-links 
+2. Extract the zip and get the activiti-explorer.war and activiti-rest.war from war folder and deploy them in application server (say tomcat)
+3. Share database with activiti-rest and activiti-explorer applications. For that open activiti-explorer/WEB-INF/classes/db.properties and activiti-rest/WEB-INF/classes/db.properties and configure the database for both applications. for example, to share mysql db, first create a database 'activiti_db' and add following to each config files
+
+    db=mysql
+    jdbc.driver=com.mysql.jdbc.Driver
+    jdbc.url=jdbc:mysql://localhost:3306/activiti_db?autoReconnect=true
+    jdbc.username=xxxx
+    jdbc.password=xxxx
+
+4. Add mysql database driver to the tomcat lib folder 
+5. Clone https://github.com/chamilaadhi/sample-workflows/ project and build activiti-components component and put it to activiti-explorer/WEB-INF/lib and activiti-rest/WEB-INF/lib folders
+6. Add following dependencies to activiti-explorer/WEB-INF/lib and activiti-rest/WEB-INF/lib folders . These dependencies are used in the activiti-components project
+   
+   accessors-smart-1.1.jar
+   commons-codec-1.9.jar
+   commons-logging-1.2.jar
+   httpclient-4.5.3.jar
+   httpcore-4.4.6.jar
+   json-smart-2.2.1.jar
+   json-path-2.2.0.jar
+
+7. To enable debug logs (if needed) , add log4j.logger.org.wso2.carbon.apimgt.bpmn.util.RestUtil=DEBUG to tomcat log4j.properties file in WEB-INF/classes/ location in both activiti-explorer and activiti-rest web apps
+8. Start the tomcat server and go to http://localhost:8080/activiti-explorer/ and log in using kermit/kermit
+9. Upload the SampleApprovalWorkFlowProcess.bpmn in sample-workflows/activiti-components/src/main/resources/ location to the Activiti. For that log in to Activiti explorer go to  'Manage' page and select Deployments -> Upload New to upload the .bpmn file
+
+
+
+
 Setup APIM
 Add component 
 Generate oauth app
