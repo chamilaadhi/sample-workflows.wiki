@@ -264,9 +264,11 @@ Note:
 
 
 ## Sample 5: Workflow with HTTP Redirections. 
-Executor: HTTPRedirectExecutor
+**Executor: HTTPRedirectExecutor**
 
-To enable it, add following to deployment.yaml file in <CARBON_HOME>/conf folder .  Following is added for Application creation workflow. 
+This sample executor demonstrates on how to add an executor to redirect the user to an external page. A sample usecase would be redirect the user to external payment portal when he subscribe to an API.
+ 
+To enable the sample, add following to deployment.yaml file in <CARBON_HOME>/conf folder . Following is added for Application creation workflow. 
 
     wso2.workflowextensions:
       # Executor for Application creation workflow
@@ -274,9 +276,11 @@ To enable it, add following to deployment.yaml file in <CARBON_HOME>/conf folder
        executor: org.wso2.carbon.apimgt.sampleworkflow.HTTPRedirectExecutor
        property:
         - name: redirectUrl
-          value: http://localhost:7777/testserver
+          value: http://wso2.com/api-management/
 
-HTTPRedirectExecutor demonstrates the use of HttpWorkflowResponse to do redirections for workflow execute tasks. See https://github.com/chamilaadhi/sample-workflows/blob/master/sampleworkflows/src/main/java/org/wso2/carbon/apimgt/sampleworkflow/HTTPRedirectExecutor.java
+When an application is create from the Store, A pop-up menu is displayed and redirects user to the external page
+
+HTTPRedirectExecutor demonstrates the use of HttpWorkflowResponse to do redirections for workflow execute tasks. See [[HTTPRedirectExecutor.java|https://github.com/chamilaadhi/sample-workflows/blob/master/sampleworkflows/src/main/java/org/wso2/carbon/apimgt/sampleworkflow/HTTPRedirectExecutor.java]]
 
 
 User can pass a custom message to be displayed on the UI and can pass any additional parameters to append to the url
